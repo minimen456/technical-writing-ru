@@ -8,24 +8,46 @@
 - Удалены только сугубо англоязычные грамматические правила (артикли `the`/`a`, герундий `-ing`, serial commas).
 - Делегирование `unslop` заменено на русскоязычный `humanizer-ru` (и опционально `infostyle`).
 
-## Установка (Antigravity / Windows PowerShell)
+## Установка
 
-### 1. Локально в папку проекта
+### Antigravity (локально в папку проекта)
 
-Распакуйте папку `skills/technical-writing-ru` в `.agents/skills/technical-writing-ru` вашего проекта и поставьте рядом готовый русскоязычный редактор:
+Выполните из корня нужного проекта (на Windows добавляйте `--copy`, чтобы избежать ошибок симлинков):
 
 ```powershell
-# Рекомендуемый редактор ИИ-штампов и канцелярита с сохранением фактов:
+npx skills add minimen456/technical-writing-ru --skill technical-writing-ru -a antigravity --copy
+```
+
+Для macOS / Linux (или если на Windows включён «Режим разработчика»):
+
+```bash
+npx skills add minimen456/technical-writing-ru --skill technical-writing-ru -a antigravity
+```
+
+Чтобы установить скилл глобально для всех проектов сразу, добавьте флаг `-g`:
+
+```powershell
+npx skills add minimen456/technical-writing-ru --skill technical-writing-ru -a antigravity -g --copy
+```
+
+### Рекомендуемые скиллы-компаньоны (для чистки русского стиля)
+
+`technical-writing-ru` делегирует поиск ИИ-штампов и канцелярита отдельным русскоязычным скиллам. Поставьте рядом в тот же проект:
+
+```powershell
+# Редактор ИИ-штампов и канцелярита с сохранением фактов (рекомендуется):
 npx skills add ilyautov/humanizer-ru -a antigravity --copy
 
 # Опционально — инфостиль («Пиши, сокращай» / Главред):
 npx skills add artgas1/infostyle-skill -a antigravity --copy
 ```
 
-### 2. Через свой репозиторий на GitHub
+### Активация и удаление
 
-Загрузите содержимое этого архива в корень нового репозитория (например, `<ваш-логин>/technical-writing-ru`), после чего скилл будет ставиться стандартной командой:
+После установки в уже открытой сессии `agy` обновите список скиллов командой `/skills reload`, затем вызывайте через `/technical-writing-ru`.
+
+Удалить скилл из текущего проекта:
 
 ```powershell
-npx skills add <ваш-логин>/technical-writing-ru --skill technical-writing-ru -a antigravity --copy
+npx skills remove technical-writing-ru
 ```

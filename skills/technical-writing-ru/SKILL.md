@@ -1,6 +1,6 @@
 ---
 name: technical-writing-ru
-description: Многослойный стандарт технической документации на русском: структура Diátaxis, стиль Google Developer Style, правила ясности STE и делегирование чистки стиля в humanizer-ru / infostyle. Используй через /technical-writing-ru при написании или редактуре документации, разборов, RFC, README и инструкций.
+description: "Многослойный стандарт технической документации на русском: структура Diátaxis, стиль Google Developer Style, правила ясности STE и делегирование чистки стиля в humanizer-ru / infostyle. Используй через /technical-writing-ru при написании или редактуре документации, разборов, RFC, README и инструкций."
 ---
 
 # Technical Writing (RU)
